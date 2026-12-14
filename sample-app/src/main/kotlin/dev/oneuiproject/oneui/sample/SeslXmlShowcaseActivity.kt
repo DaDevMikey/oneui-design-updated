@@ -7,6 +7,7 @@ import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.ViewGroup
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.widget.SearchView
@@ -39,6 +40,7 @@ class SeslXmlShowcaseActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_sesl_xml_showcase)
 
         drawerLayout = findViewById(R.id.drawer_layout)
@@ -48,9 +50,13 @@ class SeslXmlShowcaseActivity : AppCompatActivity() {
         val coordinator = findViewById<CoordinatorLayout>(DesignR.id.toolbarlayout_coordinator_layout)
         val inflatedNav = LayoutInflater.from(this)
             .inflate(R.layout.view_floating_blur_bottom_nav, coordinator, false) as BottomNavigationView
-        inflatedNav.applyBlurInfo(this)
+        Sesl9ToolbarCompatibility.applyFloatingBottomNavStyle(inflatedNav, this)
         bottomNav = inflatedNav
-        floatingBottomBar = Sesl9ToolbarCompatibility.installFloatingBottomBar(coordinator, inflatedNav)
+        floatingBottomBar = Sesl9ToolbarCompatibility.installFloatingBottomBar(
+            coordinator = coordinator,
+            bottomBar = inflatedNav,
+            applyNavigationBarInsets = true,
+        )
 
         inflatedNav.setOnItemSelectedListener { item ->
             if (syncingBottomNav) return@setOnItemSelectedListener true

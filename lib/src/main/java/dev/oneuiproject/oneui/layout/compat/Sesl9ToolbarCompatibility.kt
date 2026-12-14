@@ -1,5 +1,22 @@
 package dev.oneuiproject.oneui.layout.compat
 
+import android.content.Context
+import android.content.res.ColorStateList
+import android.content.res.Configuration
+import android.graphics.Canvas
+import android.graphics.Color as AndroidColor
+import android.graphics.ColorFilter
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.PixelFormat
+import android.graphics.RectF
+import android.graphics.Shader
+import android.graphics.drawable.Drawable
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.InsetDrawable
+import android.graphics.drawable.RippleDrawable
+import android.graphics.drawable.StateListDrawable
+import android.util.StateSet
 import android.view.Gravity
 import android.view.MenuItem
 import android.view.View
@@ -16,6 +33,7 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.slidingpanelayout.widget.SlidingPaneLayout
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.appbar.CollapsingToolbarLayout
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.oneui.floatingactioncontainer.FloatingBottomLayout
 import com.google.android.material.oneui.floatingactioncontainer.FloatingToolbarLayout
 import dev.oneuiproject.oneui.design.R
@@ -255,6 +273,100 @@ object Sesl9ToolbarCompatibility {
             ),
         )
         return floating
+    }
+
+    /**
+     * Applies One UI 9.5 floating pill styling to a [BottomNavigationView]:
+     * persistent selected-tab highlight pill, vertical-gradient top white inner-glow rim,
+     * and native SESL9 canvas blur.
+     */
+    fun applyFloatingBottomNavStyle(bottomNav: BottomNavigationView, context: Context = bottomNav.context) {
+        val isDark = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+            Configuration.UI_MODE_NIGHT_YES
+        bottomNav.isItemActiveIndicatorEnabled = false
+        bottomNav.itemBackground = createNavItemBackground(context, isDark)
+        bottomNav.foreground = createNavRimForeground(context, isDark)
+        bottomNav.applyBlurInfo(context)
+    }
+
+    private fun createNavItemBackground(context: Context, isDark: Boolean): Drawable {
+        val density = context.resources.displayMetrics.density
+        val inset = (4 * density).toInt()
+        val pillColor = if (isDark) 0x24FFFFFF else 0x14000000
+        val rippleColor = if (isDark) 0x33FFFFFF else 0x1F000000
+
+        val selectedPill = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = 999f
+            setColor(pillColor)
+        }
+        val stateList = StateListDrawable().apply {
+            addState(intArrayOf(android.R.attr.state_selected), InsetDrawable(selectedPill, inset, inset, inset, inset))
+            addState(intArrayOf(android.R.attr.state_checked), InsetDrawable(selectedPill, inset, inset, inset, inset))
+            addState(StateSet.WILD_CARD, GradientDrawable().apply { setColor(AndroidColor.TRANSPARENT) })
+        }
+        val mask = InsetDrawable(
+            GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 999f
+                setColor(AndroidColor.WHITE)
+            },
+            inset,
+            inset,
+            inset,
+            inset,
+        )
+        return RippleDrawable(ColorStateList.valueOf(rippleColor), stateList, mask)
+    }
+
+    private fun createNavRimForeground(context: Context, isDark: Boolean): Drawable {
+        val density = context.resources.displayMetrics.density
+        val strokePx = 1f * density
+        val topColor = if (isDark) 0x29FFFFFF else 0x55FFFFFF
+        val bottomColor = if (isDark) 0x05FFFFFF else 0x08FFFFFF
+        return object : Drawable() {
+            private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE
+                strokeWidth = strokePx
+            }
+            private val rect = RectF()
+
+            override fun onBoundsChange(bounds: android.graphics.Rect) {
+                super.onBoundsChange(bounds)
+                val half = strokePx / 2f
+                rect.set(
+                    bounds.left + half,
+                    bounds.top + half,
+                    bounds.right - half,
+                    bounds.bottom - half,
+                )
+                paint.shader = LinearGradient(
+                    0f,
+                    rect.top,
+                    0f,
+                    rect.bottom,
+                    topColor,
+                    bottomColor,
+                    Shader.TileMode.CLAMP,
+                )
+            }
+
+            override fun draw(canvas: Canvas) {
+                val radius = rect.height() / 2f
+                canvas.drawRoundRect(rect, radius, radius, paint)
+            }
+
+            override fun setAlpha(alpha: Int) {
+                paint.alpha = alpha
+            }
+
+            override fun setColorFilter(colorFilter: ColorFilter?) {
+                paint.colorFilter = colorFilter
+            }
+
+            @Deprecated("Deprecated in Java")
+            override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
+        }
     }
 
     private fun descendants(root: ViewGroup): Sequence<View> = sequence {
