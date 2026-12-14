@@ -49,6 +49,7 @@ import androidx.picker3.app.SeslColorPickerDialog
 import dev.oneuiproject.oneui.R as OneUiIconR
 import dev.oneuiproject.oneui.compose.R as OneUiComposeR
 import dev.oneuiproject.oneui.compose.components.OneUiAlertDialog
+import dev.oneuiproject.oneui.compose.components.OneUiAnimatedAiIcon
 import dev.oneuiproject.oneui.compose.components.OneUiBlurRevealText
 import dev.oneuiproject.oneui.compose.components.OneUiBottomSheet
 import dev.oneuiproject.oneui.compose.components.OneUiButton
@@ -84,6 +85,7 @@ import dev.oneuiproject.oneui.compose.components.OneUiTipsCard
 import dev.oneuiproject.oneui.compose.components.OneUiTopAppBar
 import dev.oneuiproject.oneui.compose.components.OneUiTransparentButton
 import dev.oneuiproject.oneui.compose.components.OneUiValueText
+import dev.oneuiproject.oneui.compose.components.oneUiHeroGradient
 import dev.oneuiproject.oneui.compose.components.setOneUiFloatingContent
 import dev.oneuiproject.oneui.compose.components.showOneUiSeslAlertDialog
 import dev.oneuiproject.oneui.compose.components.showOneUiSnackbar
@@ -190,6 +192,7 @@ private fun OneUiComposeGallery(
 
     OneUiCollapsingScaffold(
         title = pageTitle,
+        menuItems = menuItems,
         headerAction = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 OneUiIconButton(onClick = { showSearch = !showSearch }) {
@@ -308,35 +311,65 @@ private fun OverviewTab(
         )
     }
 
-    OneUiSeparator("Analytics & Galaxy AI (TWidget Kit)")
-    OneUiCard {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column {
-                Text("Weekly Reach", style = OneUiTypography.labelLarge, color = palette.textSecondary)
-                OneUiValueText(value = "12,480")
+    OneUiSeparator("Hero Radial Glow & Galaxy AI (TWidget Kit)")
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(palette.cornerDp))
+            .oneUiHeroGradient()
+            .oneUiSurfaceRim(palette.cornerDp)
+            .padding(20.dp),
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column {
+                    Text("Weekly Reach", style = OneUiTypography.labelLarge, color = palette.textSecondary)
+                    OneUiValueText(value = "12,480")
+                }
+                Box(
+                    modifier = Modifier
+                        .height(44.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(palette.accent)
+                        .oneUiSurfaceRim(14.dp)
+                        .padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    OneUiAnimatedAiIcon()
+                }
             }
-            OneUiSquircleIcon(
-                iconRes = OneUiComposeR.drawable.oneui_ic_galaxy_ai,
-                containerColor = palette.accent,
-                contentDescription = "Galaxy AI",
+            OneUiMetricChart(
+                points = listOf(
+                    OneUiChartPoint("Mon", 42f),
+                    OneUiChartPoint("Tue", 68f),
+                    OneUiChartPoint("Wed", 54f),
+                    OneUiChartPoint("Thu", 91f),
+                    OneUiChartPoint("Fri", 77f),
+                    OneUiChartPoint("Sat", 104f),
+                    OneUiChartPoint("Sun", 88f),
+                ),
             )
+            val activity = LocalContext.current as? AppCompatActivity
+            if (activity != null) {
+                OneUiNeutralButton(
+                    onClick = {
+                        showOneUiSnackbar(
+                            activity = activity,
+                            message = "One UI 9.5 Suggestion Snackbar",
+                            actionText = "Open XML",
+                            onAction = onOpenXmlShowcase,
+                        )
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text("Preview SESL Suggestion Snackbar")
+                }
+            }
         }
-        Spacer(Modifier.height(14.dp))
-        OneUiMetricChart(
-            points = listOf(
-                OneUiChartPoint("Mon", 42f),
-                OneUiChartPoint("Tue", 68f),
-                OneUiChartPoint("Wed", 54f),
-                OneUiChartPoint("Thu", 91f),
-                OneUiChartPoint("Fri", 77f),
-                OneUiChartPoint("Sat", 104f),
-                OneUiChartPoint("Sun", 88f),
-            ),
-        )
     }
 
     OneUiSeparator("One UI Sans Variable Typography (300–700)")

@@ -1,11 +1,19 @@
 package dev.oneuiproject.oneui.compose.components
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import dev.oneuiproject.oneui.compose.R
@@ -69,4 +77,44 @@ fun OneUiIcon(
     } else {
         Icon(imageVector, contentDescription, modifier, tint)
     }
+}
+
+/**
+ * Animated Galaxy AI 4-sparkle glyph with a smooth One UI pulse & shimmer.
+ */
+@Composable
+fun OneUiAnimatedAiIcon(
+    modifier: Modifier = Modifier,
+    tint: Color = Color.White,
+    contentDescription: String? = "Galaxy AI",
+) {
+    val transition = rememberInfiniteTransition(label = "galaxyAiPulse")
+    val scale by transition.animateFloat(
+        initialValue = 0.92f,
+        targetValue = 1.08f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1400, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "galaxyAiScale",
+    )
+    val rotation by transition.animateFloat(
+        initialValue = -6f,
+        targetValue = 6f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1800, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "galaxyAiRotation",
+    )
+    Icon(
+        painter = painterResource(R.drawable.oneui_ic_galaxy_ai),
+        contentDescription = contentDescription,
+        tint = tint,
+        modifier = modifier.graphicsLayer {
+            scaleX = scale
+            scaleY = scale
+            rotationZ = rotation
+        },
+    )
 }

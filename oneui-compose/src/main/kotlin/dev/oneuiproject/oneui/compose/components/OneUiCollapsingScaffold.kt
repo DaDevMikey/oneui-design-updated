@@ -11,6 +11,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.TextView
+import androidx.appcompat.view.ContextThemeWrapper
+import androidx.appcompat.widget.PopupMenu
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -32,10 +34,13 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -56,16 +61,20 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.SemBlurCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import dev.oneuiproject.oneui.compose.R
 import dev.oneuiproject.oneui.compose.theme.LocalOneUiPalette
 import dev.oneuiproject.oneui.compose.theme.OneUiTypography
 import dev.oneuiproject.oneui.design.R as DesignR
@@ -190,6 +199,7 @@ fun OneUiCollapsingScaffold(
     title: String,
     modifier: Modifier = Modifier,
     scrollState: ScrollState = rememberScrollState(),
+    menuItems: List<OneUiMenuItem> = emptyList(),
     headerAction: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -331,8 +341,13 @@ fun OneUiCollapsingScaffold(
                         ),
                         color = palette.textPrimary,
                     )
-                    if (oneHandedFraction <= 0.35f && headerAction != null) {
-                        headerAction()
+                    if (oneHandedFraction <= 0.35f && (headerAction != null || menuItems.isNotEmpty())) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            headerAction?.invoke()
+                            if (menuItems.isNotEmpty()) {
+                                OneUiOverflowMenuButton(menuItems = menuItems)
+                            }
+                        }
                     }
                 }
             }
@@ -380,7 +395,7 @@ fun OneUiCollapsingScaffold(
             }
         }
 
-        if (headerAction != null) {
+        if (headerAction != null || menuItems.isNotEmpty()) {
             AnimatedVisibility(
                 visible = isCollapsed,
                 enter = fadeIn(),
@@ -391,10 +406,15 @@ fun OneUiCollapsingScaffold(
                     .padding(horizontal = 16.dp, vertical = 8.dp),
             ) {
                 OneUiSurface(
-                    shape = CircleShape,
+                    shape = RoundedCornerShape(50),
                     color = palette.surfaceGlass,
                 ) {
-                    headerAction()
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        headerAction?.invoke()
+                        if (menuItems.isNotEmpty()) {
+                            OneUiOverflowMenuButton(menuItems = menuItems)
+                        }
+                    }
                 }
             }
         }
@@ -411,6 +431,46 @@ fun OneUiCollapsingScaffold(
                     .fillMaxWidth()
                     .height(112.dp)
                     .background(bottomScrimBrush),
+            )
+        }
+    }
+}
+
+@Composable
+private fun OneUiOverflowMenuButton(
+    menuItems: List<OneUiMenuItem>,
+) {
+    val palette = LocalOneUiPalette.current
+    val hostView = LocalView.current
+    val context = LocalContext.current
+    var anchorView by remember { mutableStateOf<View?>(null) }
+
+    Box {
+        AndroidView(
+            modifier = Modifier.width(1.dp).height(1.dp).align(Alignment.TopEnd),
+            factory = { View(it) },
+            update = { anchorView = it },
+        )
+        OneUiIconButton(
+            onClick = {
+                val anchor = anchorView ?: hostView
+                val themed = ContextThemeWrapper(context, R.style.Theme_OneUi95_Sesl9)
+                PopupMenu(themed, anchor).apply {
+                    menuItems.forEachIndexed { idx, item ->
+                        menu.add(0, idx, idx, item.title)
+                    }
+                    setOnMenuItemClickListener { clicked ->
+                        menuItems.getOrNull(clicked.itemId)?.onClick?.invoke()
+                        true
+                    }
+                    show()
+                }
+            },
+        ) {
+            OneUiIcon(
+                Icons.Rounded.MoreVert,
+                contentDescription = "More options",
+                tint = palette.textPrimary,
             )
         }
     }
