@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/bt_home"
+        android:icon="@drawable/ic_oui_home_outline"
+        android:title="Home" />
+    <item
+        android:id="@+id/bt_discover"
+        android:icon="@drawable/ic_oui_search"
+        android:title="Explore" />
+    <item
+        android:id="@+id/bt_settings"
+        android:icon="@drawable/ic_oui_settings_outline"
+        android:title="Settings" />
+</menu>

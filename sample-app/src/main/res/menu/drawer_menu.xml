@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/nav_widgets"
+        android:icon="@drawable/ic_oui_puzzle"
+        android:title="Widgets &amp; Cards" />
+
+    <item
+        android:id="@+id/nav_progress_seekbar"
+        android:icon="@drawable/ic_oui_settings_outline"
+        android:title="Progress &amp; SeekBars" />
+
+    <item
+        android:id="@+id/nav_pickers"
+        android:icon="@drawable/ic_oui_calendar_day"
+        android:title="Pickers &amp; Dialogs" />
+
+    <item
+        android:id="@+id/nav_navigation"
+        android:icon="@drawable/ic_oui_drawer"
+        android:title="Tabs &amp; BottomSheet" />
+
+    <item
+        android:id="@+id/nav_lists"
+        android:icon="@drawable/ic_oui_list"
+        android:title="Lists &amp; IndexScroll" />
+
+    <item
+        android:id="@+id/nav_preferences"
+        android:icon="@drawable/ic_oui_settings"
+        android:title="Preferences"
+        app:actionLayout="@null" />
+
+    <item
+        android:id="@+id/nav_about"
+        android:icon="@drawable/ic_oui_info_outline"
+        android:title="About (AppInfoLayout)" />
+
+    <item
+        android:id="@+id/nav_compose"
+        android:icon="@drawable/ic_oui_palette"
+        android:title="Compose One UI 9.5" />
+
+</menu>

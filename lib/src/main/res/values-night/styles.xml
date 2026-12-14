@@ -10,4 +10,17 @@
         <item name="android:backgroundDimEnabled">true</item>
     </style>
 
+    <!-- One UI 9.5 Floating Bottom Navigation with SESL9 native blur -->
+    <style name="OneUI.BottomNavigationView.Floating.Blur" parent="Widget.Design.BottomNavigationView.Floating.BlurBackground.IconText">
+        <item name="android:background">@drawable/sesl_bottom_navigation_floating_background_dark</item>
+        <item name="seslBottomBarApplyBlur">true</item>
+        <item name="android:elevation">6dp</item>
+    </style>
+
+    <style name="OneUI.BottomNavigationView.Floating.Blur.IconOnly" parent="Widget.Design.BottomNavigationView.Floating.BlurBackground.Icon">
+        <item name="android:background">@drawable/sesl_bottom_navigation_floating_background_dark</item>
+        <item name="seslBottomBarApplyBlur">true</item>
+        <item name="android:elevation">6dp</item>
+    </style>
+
 </resources>

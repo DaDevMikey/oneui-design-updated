@@ -366,4 +366,17 @@
         <item name="itemTextColor">@color/sesl_text1_dark</item>
     </style>
 
+    <!-- One UI 9.5 Floating Bottom Navigation with SESL9 native blur -->
+    <style name="OneUI.BottomNavigationView.Floating.Blur" parent="Widget.Design.Light.BottomNavigationView.Floating.BlurBackground.IconText">
+        <item name="android:background">@drawable/sesl_bottom_navigation_floating_background_light</item>
+        <item name="seslBottomBarApplyBlur">true</item>
+        <item name="android:elevation">6dp</item>
+    </style>
+
+    <style name="OneUI.BottomNavigationView.Floating.Blur.IconOnly" parent="Widget.Design.Light.BottomNavigationView.Floating.BlurBackground.Icon">
+        <item name="android:background">@drawable/sesl_bottom_navigation_floating_background_light</item>
+        <item name="seslBottomBarApplyBlur">true</item>
+        <item name="android:elevation">6dp</item>
+    </style>
+
 </resources>

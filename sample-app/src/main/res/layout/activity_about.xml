@@ -1,25 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <dev.oneuiproject.oneui.layout.AppInfoLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/appInfoLayout"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:viewBindingIgnore="true">
+    android:layout_height="match_parent">
 
     <androidx.appcompat.widget.AppCompatButton
-        android:theme="@style/OneUI.ContainedButtonTheme"
+        android:id="@+id/btn_cycle_status"
         style="@style/OneUI.ContainedButton"
-        android:onClick="changeStatus"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Status" />
-
-    <androidx.appcompat.widget.AppCompatButton
-        android:theme="@style/OneUI.ContainedButtonTheme"
-        style="@style/OneUI.ContainedButton"
-        android:onClick="openGitHubPage"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="GitHub" />
+        android:layout_marginBottom="44dp"
+        android:text="Cycle Update Status"
+        android:theme="@style/OneUI.ContainedButtonTheme" />
 
 </dev.oneuiproject.oneui.layout.AppInfoLayout>

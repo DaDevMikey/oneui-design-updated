@@ -320,7 +320,7 @@ class BottomTabLayout(
 
         if (hasOverflowItems()) {
             addCustomTab(
-                tabTitleRes = if (showMoreText) materialR.string.sesl_more_item_label else null,
+                tabTitleRes = if (showMoreText) R.string.oui_des_more_item_label else null,
                 tabIconRes = R.drawable.oui_des_ic_ab_drawer,
                 listener = { createAndShowGridDialog() }
             ).apply{
@@ -489,9 +489,7 @@ class BottomTabLayout(
         if (tab == null || view == null) return
 
         if (isOverflowMenuTab(tab)) {
-            view.setContentDescription(
-                @Suppress("PrivateResource")
-                context.getString(materialR.string.sesl_more_item_label))
+            view.setContentDescription(context.getString(R.string.oui_des_more_item_label))
         }else{
             view.apply {
                 setContentDescription(if (this is TabView) null else tab.contentDescription)

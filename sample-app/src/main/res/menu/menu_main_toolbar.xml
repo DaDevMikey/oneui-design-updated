@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/menu_search"
+        android:icon="@drawable/ic_oui_search"
+        android:title="Search"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/menu_action_mode"
+        android:icon="@drawable/ic_oui_checkbox_checked_outline"
+        android:title="Select items"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/menu_toggle_theme"
+        android:title="Toggle Dark / Light"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_preferences"
+        android:title="Preferences"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_about"
+        android:title="About (AppInfoLayout)"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_compose"
+        android:title="Compose One UI 9.5"
+        app:showAsAction="never" />
+
+</menu>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/one_ui_sans"
+        android:text="SemBottomSheetDialogFragment"
+        android:textAppearance="?android:attr/textAppearanceLarge"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/one_ui_sans"
+        android:text="Native One UI 9.5 bottom sheet dialog with SESL9 rounded corners and drag handle." />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_close_sheet"
+        style="@style/OneUI.ContainedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="Close"
+        android:theme="@style/OneUI.ContainedPrimaryColorButtonTheme" />
+
+</LinearLayout>

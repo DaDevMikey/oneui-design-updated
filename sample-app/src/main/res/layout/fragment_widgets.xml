@@ -1,297 +1,254 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/widgets_scroll"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:paddingBottom="104dp">
 
-    <androidx.core.widget.NestedScrollView
-        android:id="@+id/nsv"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true"
-        android:overScrollMode="always"
-        android:scrollbars="vertical"
-        android:layout_marginBottom="52dp">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical"
-            android:paddingHorizontal="10dp">
-
-            <dev.oneuiproject.oneui.widget.Separator
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Compound Buttons" />
-
-            <dev.oneuiproject.oneui.widget.RoundedLinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="?android:colorBackground"
-                android:orientation="vertical"
-                android:paddingHorizontal="24dp"
-                android:paddingVertical="12dp">
-
-                <androidx.appcompat.widget.SwitchCompat
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginVertical="6dp"
-                    android:checked="true"
-                    android:text="Switch" />
-
-                <androidx.appcompat.widget.AppCompatCheckBox
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginVertical="6dp"
-                    android:checked="true"
-                    android:text="CheckBox" />
-
-                <RadioGroup
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <androidx.appcompat.widget.AppCompatRadioButton
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="RadioButton" />
-
-                    <androidx.appcompat.widget.AppCompatRadioButton
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="RadioButton" />
-
-                </RadioGroup>
-
-            </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
-
-            <dev.oneuiproject.oneui.widget.Separator
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Buttons" />
-
-            <dev.oneuiproject.oneui.widget.RoundedLinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="?android:colorBackground"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingHorizontal="24dp"
-                android:paddingVertical="8dp">
-
-                <Button
-                    android:id="@+id/fragment_btn_1"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginVertical="8dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:text="Button" />
-
-                <Button
-                    android:id="@+id/fragment_btn_2"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginVertical="8dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:text="Button"
-                    android:theme="@style/OneUI.ButtonStyleColored" />
-
-                <Button
-                    android:id="@+id/fragment_btn_3"
-                    style="@style/OneUI.ButtonStyleTransparent"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginVertical="8dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:text="Button" />
-
-
-                <Button
-                    android:id="@+id/fragment_btn_5"
-                    style="@style/OneUI.ButtonStyleOutline"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginVertical="8dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:text="Button" />
-
-                <Button
-                    android:id="@+id/fragment_btn_4"
-                    style="@style/OneUI.ContainedButton"
-                    android:layout_width="200dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginVertical="8dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:text="Button"
-                    android:theme="@style/OneUI.ContainedButtonTheme" />
-
-                <Button
-                    android:id="@+id/fragment_btn_6"
-                    style="@style/OneUI.ContainedButton"
-                    android:layout_width="200dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginVertical="8dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:text="Button"
-                    android:theme="@style/OneUI.ContainedPrimaryColorButtonTheme" />
-
-                <Button
-                    android:id="@+id/fragment_btn_7"
-                    style="@style/OneUI.ContainedButton"
-                    android:layout_width="200dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginVertical="8dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:text="Button"
-                    android:theme="@style/OneUI.ContainedTransparentButtonTheme" />
-
-            </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
-
-            <dev.oneuiproject.oneui.widget.Separator
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Spinner" />
-
-            <dev.oneuiproject.oneui.widget.RoundedFrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="?android:colorBackground"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="8dp">
-
-                <androidx.appcompat.widget.AppCompatSpinner
-                    android:id="@+id/fragment_spinner"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
-
-            </dev.oneuiproject.oneui.widget.RoundedFrameLayout>
-
-            <dev.oneuiproject.oneui.widget.Separator
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="SearchView" />
-
-            <dev.oneuiproject.oneui.widget.RoundedFrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="?android:colorBackground">
-
-                <androidx.appcompat.widget.SearchView
-                    android:id="@+id/searchview"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:iconifiedByDefault="false" />
-
-            </dev.oneuiproject.oneui.widget.RoundedFrameLayout>
-
-            <dev.oneuiproject.oneui.widget.Separator
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Custom item views" />
-
-            <dev.oneuiproject.oneui.widget.RoundedLinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="?android:colorBackground"
-                android:orientation="vertical">
-
-                <dev.oneuiproject.oneui.widget.CardItemView
-                    android:id="@+id/cardItemView"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:showTopDivider="false"
-                    app:title="CardItemView" />
-
-                <dev.oneuiproject.oneui.widget.CardItemView
-                    android:id="@+id/cardItemViewEndDrawable"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:drawableEnd="@drawable/ic_keyboard_arrow_right"
-                    app:title="CardItemView" />
-
-                <dev.oneuiproject.oneui.widget.SwitchItemView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:separateSwitch="true"
-                    app:title="SwitchItemView" />
-
-                <dev.oneuiproject.oneui.widget.CardItemView
-                    android:id="@+id/cardItemViewIcon"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:fullWidthDivider="true"
-                    app:icon="@drawable/about_page_avatar_tribalfs"
-                    app:title="CardItemView" />
-
-                <dev.oneuiproject.oneui.widget.SwitchItemView
-                    android:id="@+id/switchItemViewIcon"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:icon="@drawable/about_page_avatar_tribalfs"
-                    app:showBottomDivider="true"
-                    app:title="SwitchItemView" />
-
-                <dev.oneuiproject.oneui.widget.RadioItemViewGroup
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <dev.oneuiproject.oneui.widget.RadioItemView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        app:title="RadioItemView 1" />
-
-                    <dev.oneuiproject.oneui.widget.RadioItemView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        app:title="RadioItemView 2" />
-
-                    <dev.oneuiproject.oneui.widget.RadioItemView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        app:title="RadioItemView 3" />
-                </dev.oneuiproject.oneui.widget.RadioItemViewGroup>
-            </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
-
-            <dev.oneuiproject.oneui.widget.Separator
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-
-            <include layout="@layout/relative_links_card_layout" />
-
-            <dev.oneuiproject.oneui.widget.BottomTipView
-                android:id="@+id/bottomTip"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:linkText="More details"
-                app:summary="This is a sample bottom tip description."
-                app:title="Tip" />
-
-            <Space
-                android:layout_width="1dp"
-                android:layout_height="8dp" />
-        </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
-
-    <dev.oneuiproject.oneui.widget.FloatingActionBar
-        android:id="@+id/floatingActionBar"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="bottom"
-        android:layout_marginHorizontal="10dp"
-        android:layout_marginBottom="10dp"
-        app:button1Icon="@drawable/ic_oui_arrow_up"
-        app:button1Label="Action #1"
-        app:button2Icon="@drawable/ic_oui_arrow_down"
-        app:button2Label="Action #2"
-        app:selectedIndex="1" />
-</FrameLayout>
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="8dp">
+
+        <dev.oneuiproject.oneui.widget.TipsCard
+            android:id="@+id/tips_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:summary="Native Samsung SESL9 widgets, all 7 One UI button styles, DividerButtonLayout, and FloatingActionBar."
+            app:title="One UI 9.5 SESL9 Widgets" />
+
+        <dev.oneuiproject.oneui.widget.Separator
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Compound Buttons" />
+
+        <dev.oneuiproject.oneui.widget.RoundedLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/oui_des_background_color"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="12dp">
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switch_compat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="4dp"
+                android:checked="true"
+                android:text="SESL9 SwitchCompat" />
+
+            <androidx.appcompat.widget.AppCompatCheckBox
+                android:id="@+id/checkbox_compat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="4dp"
+                android:checked="true"
+                android:text="SESL9 CheckBox" />
+
+            <RadioGroup
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal">
+
+                <androidx.appcompat.widget.AppCompatRadioButton
+                    android:id="@+id/radio_1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:checked="true"
+                    android:text="Radio 1" />
+
+                <androidx.appcompat.widget.AppCompatRadioButton
+                    android:id="@+id/radio_2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Radio 2" />
+            </RadioGroup>
+        </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+
+        <dev.oneuiproject.oneui.widget.Separator
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="All 7 One UI Button Styles" />
+
+        <dev.oneuiproject.oneui.widget.RoundedLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/oui_des_background_color"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="12dp">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_default"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="6dp"
+                android:text="1. Default SESL Button" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_colored"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="6dp"
+                android:text="2. Colored Button"
+                android:theme="@style/OneUI.ButtonStyleColored" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_transparent"
+                style="@style/OneUI.ButtonStyleTransparent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="6dp"
+                android:text="3. Transparent Button" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_outlined"
+                style="@style/OneUI.ButtonStyleOutline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="6dp"
+                android:text="4. Outlined Button" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_contained_neutral"
+                style="@style/OneUI.ContainedButton"
+                android:layout_width="220dp"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="6dp"
+                android:text="5. Contained Neutral"
+                android:theme="@style/OneUI.ContainedButtonTheme" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_contained_primary"
+                style="@style/OneUI.ContainedButton"
+                android:layout_width="220dp"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="6dp"
+                android:text="6. Contained Primary"
+                android:theme="@style/OneUI.ContainedPrimaryColorButtonTheme" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_contained_transparent"
+                style="@style/OneUI.ContainedButton"
+                android:layout_width="220dp"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="6dp"
+                android:text="7. Contained Transparent"
+                android:theme="@style/OneUI.ContainedTransparentButtonTheme" />
+
+            <com.google.android.material.oneui.dividerbuttonlayout.DividerButtonLayout
+                android:id="@+id/divider_button_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp" />
+
+        </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+
+        <dev.oneuiproject.oneui.widget.Separator
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Spinner &amp; SearchView" />
+
+        <dev.oneuiproject.oneui.widget.RoundedLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/oui_des_background_color"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <androidx.appcompat.widget.AppCompatSpinner
+                android:id="@+id/spinner_compat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <androidx.appcompat.widget.SearchView
+                android:id="@+id/searchview_inline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:iconifiedByDefault="false" />
+        </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+
+        <dev.oneuiproject.oneui.widget.Separator
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Custom Item Views &amp; Popups" />
+
+        <dev.oneuiproject.oneui.widget.RoundedLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/oui_des_background_color"
+            android:orientation="vertical">
+
+            <dev.oneuiproject.oneui.widget.CardItemView
+                android:id="@+id/card_item_view"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_oui_palette"
+                app:showTopDivider="false"
+                app:summary="Tap to show GridMenuDialog"
+                app:title="CardItemView · GridMenuDialog" />
+
+            <dev.oneuiproject.oneui.widget.SwitchItemView
+                android:id="@+id/switch_item_view"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:separateSwitch="true"
+                app:showBottomDivider="true"
+                app:title="SwitchItemView (Separate)" />
+
+            <dev.oneuiproject.oneui.widget.RadioItemViewGroup
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <dev.oneuiproject.oneui.widget.RadioItemView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:title="RadioItemView 1" />
+
+                <dev.oneuiproject.oneui.widget.RadioItemView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:title="RadioItemView 2" />
+            </dev.oneuiproject.oneui.widget.RadioItemViewGroup>
+        </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+
+        <dev.oneuiproject.oneui.widget.FloatingActionBar
+            android:id="@+id/floating_action_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:button1Icon="@drawable/ic_oui_info_outline"
+            app:button1Label="TipPopup"
+            app:button2Icon="@drawable/ic_oui_refresh"
+            app:button2Label="ProgressDlg"
+            app:selectedIndex="0" />
+
+        <dev.oneuiproject.oneui.widget.RelativeLinksCard
+            android:id="@+id/related_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" />
+
+        <dev.oneuiproject.oneui.widget.BottomTipView
+            android:id="@+id/bottom_tip_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            app:linkText="Open Preferences"
+            app:summary="Every control here uses One UI 9.5 SESL9 styling with zero Material Design elements."
+            app:title="One UI 9.5 Tip" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

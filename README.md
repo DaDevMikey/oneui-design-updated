@@ -1,93 +1,68 @@
-## Unofficial OneUI Design Library (OneUI 8, 7 & 6)
+# One UI 9.5 Design (`oneui-design-9.5`)
 
-This design lib is consists of custom components intended to complement and integrate with both [SESL Android Jetpack Modules](https://github.com/tribalfs/sesl-androidx?tab=readme-ov-file#sesloneui-android-jetpack-unofficial)
-and [SESL Material Components for Android](https://github.com/tribalfs/sesl-material-components-android?tab=readme-ov-file#sesloneui-material-components-for-android-unofficial).
+An up-to-date **One UI 9.5 (SESL9)** design system and component library for Android apps, combining:
 
-## Usage
-- Declare the needed github maven and authentication for [SESL Android Jetpack Modules](https://github.com/tribalfs/sesl-androidx?tab=readme-ov-file#sesloneui-android-jetpack-unofficial)
-  and [SESL Material Components for Android](https://github.com/tribalfs/sesl-material-components-android?tab=readme-ov-file#sesloneui-material-components-for-android-unofficial)
-  dependencies to your project following their usage guide. Then add the following next:
+1. **[`tribalfs/oneui-design`](https://github.com/tribalfs/oneui-design)** (`:oneui-design`) — upgraded to **SESL9** (`compileSdk = 37`, AGP `9.4.1`, Kotlin `2.3.20`) with `Sesl9ToolbarCompatibility` (`FloatingToolbarLayout`, `FloatingBottomLayout`, `seslSetFadingEdgeEnabled`, and `SlidingPaneLayout` rail insets), `OneUiFonts` / `OneUiViewInflater`, `InsetPreferenceFragment`, `OneUiLoadingSpinner` (AVD loop-safe `SeslProgressBar`), and `OneUI.BottomNavigationView.Floating.Blur`.
+2. **Kairo One UI 9.5 Compose & Interop** (`:oneui-compose`) — `OneUiTheme`, `OneUiPalette`, variable-weight `OneUiSans` (300–700), `Modifier.oneUiSurfaceRim`, 26dp Samsung cards (`OneUiCard`, `OneUiTipsCard`), pure Compose & native SESL9 button styles (`OneUiButton`, `OneUiContainedButton`, `OneUiNeutralButton`, `OneUiOutlinedButton`, `OneUiTransparentButton`, `OneUiTextButton`, `OneUiSeslButton`, `OneUiDividerButtonBar`), floating blurred bottom nav (`setOneUiFloatingContent` / `OneUiFloatingBottomNav`), `OneUiTopAppBar`, `OneUiBottomSheet`, `OneUiAlertDialog` / `showOneUiSeslAlertDialog`, native SESL9 interop (`OneUiSwitch`, `OneUiCheckbox`, `OneUiRadioButton`, `OneUiSeekBar`, `OneUiSpinner`, `OneUiCircularProgress`, `OneUiLinearProgress`, `OneUiSearchField`), `OneUiIcon`, and `OneUiBlurRevealText`.
+3. **TWidget One UI Blur & Card Kit** (`:oneui-widgets`) — `OneUiWidgetBlurHelper` for One UI 7–9.5 live wallpaper blur on home/lock screen widgets (`com.samsung.feature.samsung_experience_mobile` + `@android:id/background`), GPU-cached 9-patch `OneUiCardShadow`, and `OneUiCardHoldFeedback`.
 
-```
-repositories {
-  //other remote repositories
-  
-   maven {
-      url = uri("https://maven.pkg.github.com/tribalfs/oneui-design")
-      credentials {
-          username = "<gh_username>"
-          password = "<gh_access_token>"
-      }
-   } 
+## Modules
+
+| Module | Purpose |
+| :--- | :--- |
+| `:oneui-design` | SESL9-upgraded One UI XML/View components, `Sesl9ToolbarCompatibility`, `InsetPreferenceFragment`, `OneUiFonts`, `OneUiLoadingSpinner`, `OneUI.BottomNavigationView.Floating.Blur` |
+| `:oneui-compose` | Jetpack Compose One UI 9.5 theme (zero Material 3 overrides), `setOneUiFloatingContent`, 7 button styles, native SESL9 interop controls, `OneUiBlurRevealText`, `OneUiIcon` |
+| `:oneui-widgets` | Home/lock screen widget wallpaper blur helper, 9-patch blurred card shadows, hold-scale haptic feedback |
+| `:sample-app` | Interactive showcase app (`MainActivity` Compose gallery, `SeslXmlShowcaseActivity` multi-page XML + Drawer + Search/ActionMode, `PreferenceActivity`, `SampleAboutActivity`, blurred AppWidget) |
+
+## Setup & Credentials
+
+SESL9 artifacts are hosted on GitHub Packages (`https://maven.pkg.github.com/tribalfs/*`). Supply your GitHub username and a `read:packages` token via any of:
+
+- Environment variables: `GH_PACKAGES_USER` and `GH_PACKAGES_TOKEN` (or `GH_USERNAME` / `GH_ACCESS_TOKEN`)
+- `~/.config/oneui-design/github.properties` (or `github.properties` in the repo root):
+  ```properties
+  ghUsername=YOUR_GITHUB_USERNAME
+  ghAccessToken=YOUR_GITHUB_PAT
+  ```
+
+## Quick Usage
+
+### Compose + Live Blurred Floating Bottom Nav (`:oneui-compose`)
+
+```kotlin
+setOneUiFloatingContent(
+    items = listOf(
+        OneUiNavItem(1, "Overview", OneUiIconR.drawable.ic_oui_home_outline),
+        OneUiNavItem(2, "Buttons", OneUiIconR.drawable.ic_oui_control_device),
+    ),
+    selectedItemId = selectedTab,
+    onSelectItem = { selectedTab.intValue = it },
+) {
+    OneUiTheme {
+        OneUiCard {
+            OneUiBlurRevealText("Samsung One UI 9.5")
+            OneUiSearchField(value = query, onValueChange = { query = it }, hint = "Search")
+            OneUiContainedButton(onClick = {}) { Text("Primary Action") }
+            OneUiSwitch(checked = enabled, onCheckedChange = { enabled = it })
+        }
+    }
 }
 ```
 
-```
-dependencies {
-  //sesl and other dependencies
-  
-  //For OneUI 9 - must use sesl9 dependencies
-  //Coming soon..
+### XML / SESL9 Toolbar, Blurred Bottom Bar & Preferences (`:oneui-design`)
 
-  //For OneUI 8 - must use sesl8 dependencies
-  implementation("io.github.tribalfs:oneui-design:0.9.20+oneui8")
-  
-  //For OneUI 7 - must use sesl7 dependencies
-  implementation("io.github.tribalfs:oneui-design:0.7.12+oneui7")
-    
-  //For OneUI 6 - must use sesl6 dependencies
-  implementation("io.github.tribalfs:oneui-design:0.6.3+oneui6")
-}
+```kotlin
+Sesl9ToolbarCompatibility.install(findViewById(android.R.id.content))
+Sesl9ToolbarCompatibility.installFloatingBottomBar(coordinatorLayout, bottomNavigationView)
 ```
 
-- Add the the following to your app's AndroidManifest file:
-```xml
-<application
-        ...
-        android:theme="@style/OneUITheme">
+For Preference screens, extend `InsetPreferenceFragment` inside a `ToolbarLayout` with `@color/oui_des_background_color` card surfaces.
 
-        <!-- This enables your app to apply the OneUI device's color pallete.
-         Note: android:value corresponds to the filename of the xml file
-         that needs to be added to the res/xml folder. Filename can be different.-->
-        <meta-data
-            android:name="theming-meta"
-            android:value="meta_998_sesl_app" />
+### Blurred Home Screen Widget (`:oneui-widgets`)
 
-</application>
+```kotlin
+val views = RemoteViews(context.packageName, R.layout.my_widget)
+OneUiWidgetBlurHelper.applyWallpaperBlurOrFallback(views, context)
+appWidgetManager.updateAppWidget(appWidgetId, views)
 ```
-
-- Create theme mata data xml file (e.g. meta_998_sesl_app.xml) with the following content and add it to the app's res/xml folder:
-
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<ThemeMetaData FormatVersion="1.3" GuideVersion="1.4">
-  <AppMetaData Name="<Any name>" TargetApi="21" TargetPackageName="<app.package.name>" VersionCode="1" VersionName="">
-    <Include RefName="SESL" />
-
-  </AppMetaData>
-</ThemeMetaData>
-```
-- <a href="https://tribalfs.github.io/oneui-design/">API documentation (WIP)</a>
-
-### Sample apps
-- <a href="https://github.com/tribalfs/oneui-design/tree/main/sample-app"> OneUI8 Sample (widgets showcase)</a> | <a href="https://github.com/tribalfs/oneui-design/raw/main/sample-app/release/sample-app-release.apk">Download APK</a>
-- <a href="https://github.com/tribalfs/oneui-design/tree/oneui7/sample-app"> OneUI7 Sample (widgets showcase)</a> | <a href="https://github.com/tribalfs/oneui-design/raw/oneui7/sample-app/release/sample-app-release.apk">Download APK</a>
-- <a href="https://github.com/tribalfs/oneui-design/tree/oneui6/sample-app"> OneUI6 Sample (widgets showcase)</a> | <a href="https://github.com/tribalfs/oneui-design/raw/oneui6/sample-app/release/sample-app-release.apk">Download APK</a> 
-
-### Projects using this lib (Add yours too!)
-
- [Accountant: Personal finance, the double-entry way — made easy](https://play.google.com/store/apps/details?id=com.tribalfs.acct)
-| [Galaxy MaxHz](https://github.com/tribalfs/GalaxyMaxHzPub)
-| [Pixels: Resolution+DPI Changer](https://play.google.com/store/apps/details?id=com.tribalfs.pixels)
-| [Box Score: Game Score Tracker](https://play.google.com/store/apps/details?id=com.tribalfs.scorer)
-| [Real-time FPS Monitor](https://play.google.com/store/apps/details?id=com.tribalfs.realtimefps)
-| [ECOIN Wallet: Crypto DeFi, BTC](https://play.google.com/store/apps/details?id=org.ecoinwallet)
-| [OneURL - URL Shortener (QR)](https://play.google.com/store/apps/details?id=de.lemke.oneurl)
-| [Get Icon](https://play.google.com/store/apps/details?id=de.lemke.geticon)
-| [Sudoku with OneUI-Design](https://play.google.com/store/apps/details?id=de.lemke.sudoku)
-| [NAK Buch (Gesang,Chorbuch,...)](https://play.google.com/store/apps/details?id=de.lemke.nakbuch)
-
-### Credits
-- [Google](https://developer.android.com/jetpack) for their Jetpack and Material Components libraries.
-- [Samsung](https://www.samsung.com/) for their awesome OneUI Design.
-- [Yanndroid](https://github.com/Yanndroid) and [Salvo Giangreco](https://github.com/salvogiangri) who created the [OneUI4 Design library](https://github.com/OneUIProject/oneui-design) where this repository came from. 

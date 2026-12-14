@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Themed context for native SESL9 Views hosted inside Compose AndroidView interop. -->
+    <style name="Theme.OneUi95.Sesl9" parent="OneUITheme">
+        <item name="colorAccent">?attr/colorPrimary</item>
+        <item name="android:fontFamily">@font/one_ui_sans</item>
+        <item name="fontFamily">@font/one_ui_sans</item>
+    </style>
+
+    <style name="OneUi95FloatingBlurBottomNav" parent="OneUI.BottomNavigationView.Floating.Blur" />
+</resources>

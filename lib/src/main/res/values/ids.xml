@@ -26,4 +26,5 @@
     <item name="tag_button_original_width" type="id" />
     <item name="tag_button_original_height" type="id" />
     <item name="tag_button_original_background" type="id" />
+    <item name="tag_oneui_fonts_observer" type="id" />
 </resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/bn_widgets"
+        android:icon="@drawable/ic_oui_puzzle"
+        android:title="Widgets"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/bn_pickers"
+        android:icon="@drawable/ic_oui_calendar_day"
+        android:title="Pickers"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/bn_lists"
+        android:icon="@drawable/ic_oui_list"
+        android:title="Lists"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/bn_navigation"
+        android:icon="@drawable/ic_oui_drawer"
+        android:title="More"
+        app:showAsAction="always" />
+</menu>

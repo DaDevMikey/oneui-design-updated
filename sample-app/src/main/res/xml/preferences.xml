@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <dev.oneuiproject.oneui.preference.SuggestionCardPreference
+        android:key="pref_suggestion"
+        android:summary="Native One UI 9.5 SuggestionCardPreference with dismiss and turn-on actions."
+        android:title="One UI 9.5 Suggestion"
+        app:actionButtonText="Apply" />
+
+    <dev.oneuiproject.oneui.preference.InsetPreferenceCategory android:key="pref_suggestion_inset" />
+
+    <dev.oneuiproject.oneui.preference.TipsCardPreference
+        android:key="pref_tips"
+        android:summary="TipsCardPreference supports action buttons and rounded One UI cards."
+        android:title="TipsCardPreference" />
+
+    <dev.oneuiproject.oneui.preference.InsetPreferenceCategory android:key="pref_tips_inset" />
+
+    <dev.oneuiproject.oneui.preference.SwitchBarPreference
+        android:defaultValue="true"
+        android:key="pref_switch_bar"
+        android:title="SESL9 Master SwitchBar" />
+
+    <PreferenceCategory android:title="Appearance">
+        <dev.oneuiproject.oneui.preference.HorizontalRadioPreference
+            android:key="pref_horizontal_radio"
+            android:title="Blur Level"
+            app:defaultValue="1"
+            app:entries="@array/pref_radio_entries"
+            app:entryValues="@array/pref_radio_values"
+            app:viewType="noImage" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="pref_switch"
+            android:summary="Native SESL9 SwitchPreferenceCompat"
+            android:title="Frosted Floating Chrome" />
+
+        <SeslSwitchPreferenceScreen
+            android:defaultValue="true"
+            android:key="pref_switch_screen"
+            android:summary="Split-tap switch preference screen"
+            android:title="SeslSwitchPreferenceScreen" />
+
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="pref_checkbox"
+            android:summary="Native SESL9 CheckBoxPreference"
+            android:title="Compact Card Density" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Pickers &amp; Sliders">
+        <EditTextPreference
+            android:defaultValue="One UI 9.5"
+            android:key="pref_edit_text"
+            android:title="EditTextPreference"
+            app:useSimpleSummaryProvider="true" />
+
+        <DropDownPreference
+            android:defaultValue="system"
+            android:entries="@array/pref_theme_entries"
+            android:entryValues="@array/pref_theme_values"
+            android:key="pref_dropdown"
+            android:title="Color Palette"
+            app:useSimpleSummaryProvider="true" />
+
+        <ListPreference
+            android:defaultValue="dark"
+            android:entries="@array/pref_theme_entries"
+            android:entryValues="@array/pref_theme_values"
+            android:key="pref_list"
+            android:title="ListPreference"
+            app:useSimpleSummaryProvider="true" />
+
+        <dev.oneuiproject.oneui.preference.ColorPickerPreference
+            android:defaultValue="#387AFF"
+            android:key="pref_color_picker"
+            android:title="Accent ColorPickerPreference"
+            app:showAlphaSlider="true" />
+
+        <SeekBarPreference
+            android:defaultValue="70"
+            android:key="pref_seekbar"
+            android:max="100"
+            android:title="Corner Roundness"
+            app:showSeekBarValue="true" />
+
+        <dev.oneuiproject.oneui.preference.SeekBarPreferencePro
+            android:defaultValue="5"
+            android:key="pref_seekbar_pro"
+            android:max="10"
+            android:summary="LevelBar mode with tick marks"
+            android:title="SeekBarPreferencePro"
+            app:adjustable="true"
+            app:min="1"
+            app:seekBarMode="level_bar"
+            app:showTickMark="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="About">
+        <Preference
+            android:key="pref_about_link"
+            android:summary="View AppInfoLayout &amp; version details"
+            android:title="About One UI 9.5 Design" />
+    </PreferenceCategory>
+
+</PreferenceScreen>
