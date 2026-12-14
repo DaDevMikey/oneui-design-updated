@@ -47,15 +47,18 @@ import androidx.compose.ui.unit.dp
 import androidx.picker.app.SeslDatePickerDialog
 import androidx.picker3.app.SeslColorPickerDialog
 import dev.oneuiproject.oneui.R as OneUiIconR
+import dev.oneuiproject.oneui.compose.R as OneUiComposeR
 import dev.oneuiproject.oneui.compose.components.OneUiAlertDialog
 import dev.oneuiproject.oneui.compose.components.OneUiBlurRevealText
 import dev.oneuiproject.oneui.compose.components.OneUiBottomSheet
 import dev.oneuiproject.oneui.compose.components.OneUiButton
 import dev.oneuiproject.oneui.compose.components.OneUiButtonStyle
 import dev.oneuiproject.oneui.compose.components.OneUiCard
+import dev.oneuiproject.oneui.compose.components.OneUiChartPoint
 import dev.oneuiproject.oneui.compose.components.OneUiCheckbox
 import dev.oneuiproject.oneui.compose.components.OneUiChip
 import dev.oneuiproject.oneui.compose.components.OneUiCircularProgress
+import dev.oneuiproject.oneui.compose.components.OneUiCollapsingScaffold
 import dev.oneuiproject.oneui.compose.components.OneUiContainedButton
 import dev.oneuiproject.oneui.compose.components.OneUiDividerButtonBar
 import dev.oneuiproject.oneui.compose.components.OneUiIcon
@@ -63,6 +66,7 @@ import dev.oneuiproject.oneui.compose.components.OneUiIconButton
 import dev.oneuiproject.oneui.compose.components.OneUiLinearProgress
 import dev.oneuiproject.oneui.compose.components.OneUiListRow
 import dev.oneuiproject.oneui.compose.components.OneUiMenuItem
+import dev.oneuiproject.oneui.compose.components.OneUiMetricChart
 import dev.oneuiproject.oneui.compose.components.OneUiNavItem
 import dev.oneuiproject.oneui.compose.components.OneUiNeutralButton
 import dev.oneuiproject.oneui.compose.components.OneUiOutlinedButton
@@ -73,13 +77,16 @@ import dev.oneuiproject.oneui.compose.components.OneUiSeparator
 import dev.oneuiproject.oneui.compose.components.OneUiSeslButton
 import dev.oneuiproject.oneui.compose.components.OneUiSeslButtonStyle
 import dev.oneuiproject.oneui.compose.components.OneUiSpinner
+import dev.oneuiproject.oneui.compose.components.OneUiSquircleIcon
 import dev.oneuiproject.oneui.compose.components.OneUiSwitch
 import dev.oneuiproject.oneui.compose.components.OneUiTextButton
 import dev.oneuiproject.oneui.compose.components.OneUiTipsCard
 import dev.oneuiproject.oneui.compose.components.OneUiTopAppBar
 import dev.oneuiproject.oneui.compose.components.OneUiTransparentButton
+import dev.oneuiproject.oneui.compose.components.OneUiValueText
 import dev.oneuiproject.oneui.compose.components.setOneUiFloatingContent
 import dev.oneuiproject.oneui.compose.components.showOneUiSeslAlertDialog
+import dev.oneuiproject.oneui.compose.components.showOneUiSnackbar
 import dev.oneuiproject.oneui.compose.theme.LocalOneUiPalette
 import dev.oneuiproject.oneui.compose.theme.OneUiTheme
 import dev.oneuiproject.oneui.compose.theme.OneUiTypography
@@ -105,9 +112,9 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
 
         val navItems = listOf(
-            OneUiNavItem(1, "Overview", OneUiIconR.drawable.ic_oui_home_outline),
+            OneUiNavItem(1, "Overview", OneUiIconR.drawable.ic_oui_home_outline, OneUiIconR.drawable.ic_oui_home),
             OneUiNavItem(2, "Buttons", OneUiIconR.drawable.ic_oui_control_device),
-            OneUiNavItem(3, "Controls", OneUiIconR.drawable.ic_oui_settings_outline),
+            OneUiNavItem(3, "Controls", OneUiIconR.drawable.ic_oui_settings_outline, OneUiIconR.drawable.ic_oui_settings),
             OneUiNavItem(4, "XML & Blur", OneUiIconR.drawable.ic_oui_palette),
         )
 
@@ -174,72 +181,59 @@ private fun OneUiComposeGallery(
         )
     }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(palette.bg),
+    val pageTitle = when (selectedTab) {
+        2 -> "Buttons"
+        3 -> "Controls"
+        4 -> "XML & Blur"
+        else -> "One UI 9.5"
+    }
+
+    OneUiCollapsingScaffold(
+        title = pageTitle,
+        headerAction = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                OneUiIconButton(onClick = { showSearch = !showSearch }) {
+                    OneUiIcon(Icons.Rounded.Search, contentDescription = "Search", tint = palette.textPrimary)
+                }
+                OneUiIconButton(onClick = onToggleDark) {
+                    OneUiIcon(Icons.Rounded.Contrast, contentDescription = "Theme", tint = palette.textPrimary)
+                }
+            }
+        },
     ) {
-        Column(modifier = Modifier.fillMaxSize()) {
-            OneUiTopAppBar(
-                title = "One UI 9.5 Design",
-                subtitle = "Pure SESL9 · Zero Material Design",
-                menuItems = menuItems,
-                actions = {
-                    OneUiIconButton(onClick = { showSearch = !showSearch }) {
-                        OneUiIcon(Icons.Rounded.Search, contentDescription = "Search", tint = palette.textPrimary)
-                    }
-                    OneUiIconButton(onClick = onToggleDark) {
-                        OneUiIcon(Icons.Rounded.Contrast, contentDescription = "Theme", tint = palette.textPrimary)
-                    }
+        if (showSearch) {
+            OneUiSearchField(
+                value = searchQuery,
+                onValueChange = { searchQuery = it },
+                hint = "Search One UI 9.5 components",
+            )
+        }
+
+        when (selectedTab) {
+            1 -> OverviewTab(
+                onOpenXmlShowcase = {
+                    context.startActivity(Intent(context, SeslXmlShowcaseActivity::class.java))
+                },
+                onOpenPreferences = {
+                    context.startActivity(Intent(context, PreferenceActivity::class.java))
+                },
+                onOpenAbout = {
+                    context.startActivity(Intent(context, SampleAboutActivity::class.java))
                 },
             )
-
-            if (showSearch) {
-                Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
-                    OneUiSearchField(
-                        value = searchQuery,
-                        onValueChange = { searchQuery = it },
-                        hint = "Search One UI 9.5 components",
-                    )
-                }
-            }
-
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .verticalScroll(rememberScrollState())
-                    .navigationBarsPadding()
-                    .padding(horizontal = 16.dp)
-                    .padding(top = 8.dp, bottom = 104.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                when (selectedTab) {
-                    1 -> OverviewTab(
-                        onOpenXmlShowcase = {
-                            context.startActivity(Intent(context, SeslXmlShowcaseActivity::class.java))
-                        },
-                        onOpenPreferences = {
-                            context.startActivity(Intent(context, PreferenceActivity::class.java))
-                        },
-                        onOpenAbout = {
-                            context.startActivity(Intent(context, SampleAboutActivity::class.java))
-                        },
-                    )
-                    2 -> ButtonsTab(
-                        onShowDialog = { showComposeDialog = true },
-                        onShowSheet = { showSheet = true },
-                    )
-                    3 -> ControlsAndPickersTab(
-                        onShowComposeDialog = { showComposeDialog = true },
-                        onShowBottomSheet = { showSheet = true },
-                    )
-                    4 -> WidgetsAndBlurTab(
-                        onOpenXmlShowcase = {
-                            context.startActivity(Intent(context, SeslXmlShowcaseActivity::class.java))
-                        },
-                    )
-                }
-            }
+            2 -> ButtonsTab(
+                onShowDialog = { showComposeDialog = true },
+                onShowSheet = { showSheet = true },
+            )
+            3 -> ControlsAndPickersTab(
+                onShowComposeDialog = { showComposeDialog = true },
+                onShowBottomSheet = { showSheet = true },
+            )
+            4 -> WidgetsAndBlurTab(
+                onOpenXmlShowcase = {
+                    context.startActivity(Intent(context, SeslXmlShowcaseActivity::class.java))
+                },
+            )
         }
     }
 
@@ -311,6 +305,37 @@ private fun OverviewTab(
             actionLabel = "Open XML Showcase",
             onAction = onOpenXmlShowcase,
             onDismiss = { showTip = false },
+        )
+    }
+
+    OneUiSeparator("Analytics & Galaxy AI (TWidget Kit)")
+    OneUiCard {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column {
+                Text("Weekly Reach", style = OneUiTypography.labelLarge, color = palette.textSecondary)
+                OneUiValueText(value = "12,480")
+            }
+            OneUiSquircleIcon(
+                iconRes = OneUiComposeR.drawable.oneui_ic_galaxy_ai,
+                containerColor = palette.accent,
+                contentDescription = "Galaxy AI",
+            )
+        }
+        Spacer(Modifier.height(14.dp))
+        OneUiMetricChart(
+            points = listOf(
+                OneUiChartPoint("Mon", 42f),
+                OneUiChartPoint("Tue", 68f),
+                OneUiChartPoint("Wed", 54f),
+                OneUiChartPoint("Thu", 91f),
+                OneUiChartPoint("Fri", 77f),
+                OneUiChartPoint("Sat", 104f),
+                OneUiChartPoint("Sun", 88f),
+            ),
         )
     }
 

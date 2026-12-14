@@ -1,5 +1,6 @@
 package dev.oneuiproject.oneui.compose.components
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -15,9 +16,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,6 +35,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -190,7 +194,41 @@ fun OneUiDivider(modifier: Modifier = Modifier) {
 }
 
 /**
- * Standard One UI list item row with optional subtitle, divider, and trailing control.
+ * One UI squircle icon tile matching TWidget's `settings_icon_*` & One UI 9.5 icon badges.
+ */
+@Composable
+fun OneUiSquircleIcon(
+    @DrawableRes iconRes: Int,
+    containerColor: Color,
+    modifier: Modifier = Modifier,
+    tint: Color = Color.White,
+    contentDescription: String? = null,
+) {
+    val shape = RoundedCornerShape(12.dp)
+    val rimBrush = remember {
+        Brush.verticalGradient(
+            listOf(Color.White.copy(alpha = 0.28f), Color.White.copy(alpha = 0.04f)),
+        )
+    }
+    Box(
+        modifier = modifier
+            .size(36.dp)
+            .clip(shape)
+            .background(containerColor, shape)
+            .border(BorderStroke(1.dp, rimBrush), shape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            painter = painterResource(iconRes),
+            contentDescription = contentDescription,
+            tint = tint,
+            modifier = Modifier.size(20.dp),
+        )
+    }
+}
+
+/**
+ * Standard One UI list item row with optional leading icon, subtitle, divider, and trailing control.
  */
 @Composable
 fun OneUiListRow(
@@ -199,6 +237,7 @@ fun OneUiListRow(
     subtitle: String? = null,
     showBottomDivider: Boolean = false,
     onClick: (() -> Unit)? = null,
+    leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
     val palette = LocalOneUiPalette.current
@@ -211,6 +250,11 @@ fun OneUiListRow(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            if (leading != null) {
+                Box(modifier = Modifier.padding(end = 14.dp)) {
+                    leading()
+                }
+            }
             Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
                 Text(title, style = OneUiTypography.titleMedium, color = palette.textPrimary)
                 if (subtitle != null) {
