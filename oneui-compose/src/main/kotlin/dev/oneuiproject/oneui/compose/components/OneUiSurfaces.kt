@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
@@ -191,6 +192,39 @@ fun OneUiDivider(modifier: Modifier = Modifier) {
             .height(1.dp)
             .background(LocalOneUiPalette.current.divider),
     )
+}
+
+/**
+ * One UI round icon badge with subtle top inner-glow rim, matching One UI Settings & Quick Share.
+ */
+@Composable
+fun OneUiCircleIcon(
+    @DrawableRes iconRes: Int,
+    containerColor: Color,
+    modifier: Modifier = Modifier,
+    tint: Color = Color.White,
+    contentDescription: String? = null,
+) {
+    val rimBrush = remember {
+        Brush.verticalGradient(
+            listOf(Color.White.copy(alpha = 0.28f), Color.White.copy(alpha = 0.04f)),
+        )
+    }
+    Box(
+        modifier = modifier
+            .size(36.dp)
+            .clip(CircleShape)
+            .background(containerColor, CircleShape)
+            .border(BorderStroke(1.dp, rimBrush), CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            painter = painterResource(iconRes),
+            contentDescription = contentDescription,
+            tint = tint,
+            modifier = Modifier.size(20.dp),
+        )
+    }
 }
 
 /**
